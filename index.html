@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SANTOSH PATWA CLOTH STORES AND BOOT HOUSE — Bill Book &amp; Udhaar Khata</title>
+  <meta name="description" content="Digital Bill Book, GST/Non-GST Invoice Generator, Credit/Udhaar Khata, and WhatsApp Payment Reminder app for Santosh Patwa Cloth Stores and Boot House, Damru (8120326868)." />
+  <meta name="theme-color" content="#721d2b" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ================= SHOP HEADER ================= -->
+  <header class="shop-header">
+    <div class="shop-header-inner">
+      <div class="shop-brand">
+        <div class="shop-monogram" aria-hidden="true">SP</div>
+        <div class="shop-title-wrap">
+          <h1 class="shop-title" id="headerShopName">SANTOSH PATWA CLOTH STORES AND BOOT HOUSE</h1>
+          <div class="shop-meta">
+            <span class="shop-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="headerShopLocation">Damru</span>
+            </span>
+            <span class="shop-meta-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a id="headerShopPhoneLink" href="tel:+918120326868">8120326868</a>
+            </span>
+            <span class="shop-meta-item" id="headerShopTagline">Cloth Store &amp; Footwear</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" id="langEnBtn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" id="langHiBtn" data-lang="hi">हिंदी</button>
+        </div>
+        <button type="button" class="header-badge-btn" id="headerExportBtn" title="Export CSV">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-i18n="exportCsv">Export</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= NAVIGATION ================= -->
+  <nav class="nav-bar" aria-label="Main navigation">
+    <div class="nav-inner">
+      <button type="button" class="tab-btn active" data-tab="newBill">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        <span data-i18n="tabNewBill">New Bill</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="history">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span data-i18n="tabHistory">Bills &amp; Khata</span>
+        <span class="tab-count" id="navBillCount">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="customers">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span data-i18n="tabCustomers">Udhaar Customers</span>
+        <span class="tab-count warn" id="navDueCount">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="settings">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span data-i18n="tabSettings">Items &amp; Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="app-main">
+    <!-- TAB 1: NEW BILL -->
+    <section id="tab-newBill" class="tab-panel active" aria-label="Create new bill">
+      <div class="builder-grid">
+        <!-- Left: Bill Entry Form -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="createBillHeading">Create Customer Bill</h2>
+            <button type="button" class="btn btn-outline btn-sm" id="resetBillBtn" data-i18n="clearForm">Clear / New</button>
+          </div>
+          <div class="card-body">
+            <!-- Bill Meta & Customer Details -->
+            <div class="section-block">
+              <div class="section-label">
+                <span data-i18n="billCustomerInfo">1. Bill &amp; Customer Details</span>
+                <button type="button" class="due-quick-btn" id="nowTimeBtn" data-i18n="setNow">Set Current Time</button>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="billNo" data-i18n="lblBillNo">Bill No.</label>
+                  <input type="text" id="billNo" class="tabular" placeholder="SP-0001" />
+                </div>
+                <div class="field col-span-2">
+                  <label for="billDateTime" data-i18n="lblDateTime">Date &amp; Time</label>
+                  <input type="datetime-local" id="billDateTime" />
+                </div>
+                <div class="field">
+                  <label for="custName"><span data-i18n="lblCustName">Customer Name</span> <span class="req">*</span></label>
+                  <input type="text" id="custName" list="customerSuggestions" placeholder="e.g., Ramesh Verma" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="custPhone"><span data-i18n="lblCustPhone">WhatsApp / Mobile No.</span></label>
+                  <div class="input-prefix-group">
+                    <span class="input-prefix">+91</span>
+                    <input type="tel" id="custPhone" class="tabular" maxlength="10" inputmode="numeric" placeholder="98XXXXXXXX" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="custLocation" data-i18n="lblCustLocation">Customer Location / Village</label>
+                  <input type="text" id="custLocation" list="locationSuggestions" placeholder="e.g., Damru, Near Bus Stand" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Products / Items -->
+            <div class="section-block">
+              <div class="section-label">
+                <span data-i18n="itemsSection">2. Clothing &amp; Footwear Items</span>
+                <span class="cell-sub" data-i18n="quickTapHint">Tap quick items below or add row</span>
+              </div>
+
+              <div class="quick-chips" id="quickAddChips" aria-label="Quick add common products"></div>
+
+              <div class="items-table-wrap">
+                <table class="items-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 19%" data-i18n="colType">Category / Type</th>
+                      <th style="width: 24%" data-i18n="colProduct">Product Name</th>
+                      <th style="width: 12%" data-i18n="colSize">Size / Color</th>
+                      <th style="width: 10%" class="num" data-i18n="colQty">Qty</th>
+                      <th style="width: 10%" data-i18n="colUnit">Unit</th>
+                      <th style="width: 12%" class="num" data-i18n="colRate">Rate (₹)</th>
+                      <th style="width: 10%" class="num" data-i18n="colTotal">Total</th>
+                      <th style="width: 3%"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="itemsTableBody"></tbody>
+                </table>
+              </div>
+
+              <div class="items-footer-bar">
+                <button type="button" class="btn btn-outline btn-sm" id="addItemBtn">
+                  <span>+</span>
+                  <span data-i18n="addProductBtn">Add Product Row</span>
+                </button>
+                <div class="items-stats tabular">
+                  <span data-i18n="totalItemsLabel">Items</span>: <strong id="statItemsCount">0</strong>
+                  &nbsp;|&nbsp;
+                  <span data-i18n="totalPiecesLabel">Total Pcs/Pairs</span>: <strong id="statPiecesCount">0</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Mode & Totals -->
+            <div class="section-block">
+              <div class="section-label">
+                <span data-i18n="paymentSection">3. Total &amp; Payment Mode</span>
+              </div>
+
+              <div class="form-grid-2">
+                <!-- Left: Payment Mode -->
+                <div>
+                  <div class="mode-group" role="radiogroup" aria-label="Payment mode">
+                    <button type="button" class="mode-btn active" data-mode="Cash" id="modeCashBtn">
+                      <span data-i18n="modeCash">Cash</span>
+                      <small data-i18n="modeCashSub">Nagad / Full Paid</small>
+                    </button>
+                    <button type="button" class="mode-btn" data-mode="UPI" id="modeUpiBtn">
+                      <span data-i18n="modeUpi">Online / UPI</span>
+                      <small data-i18n="modeUpiSub">PhonePe / GPay</small>
+                    </button>
+                    <button type="button" class="mode-btn" data-mode="Credit" id="modeCreditBtn">
+                      <span data-i18n="modeCredit">Credit / Udhaar</span>
+                      <small data-i18n="modeCreditSub">Bakaya / Khata</small>
+                    </button>
+                  </div>
+
+                  <div class="credit-panel hidden" id="creditPanel">
+                    <div class="form-grid-2">
+                      <div class="field">
+                        <label for="paidAmount" data-i18n="lblPaidNow">Paid Now / Advance (₹)</label>
+                        <input type="number" id="paidAmount" class="tabular" min="0" step="1" value="0" />
+                      </div>
+                      <div class="field">
+                        <label for="dueDate" data-i18n="lblDueDate">Payment Due Date</label>
+                        <input type="date" id="dueDate" />
+                        <div class="due-quick-btns">
+                          <button type="button" class="due-quick-btn" data-days="7">+7d</button>
+                          <button type="button" class="due-quick-btn" data-days="15">+15d</button>
+                          <button type="button" class="due-quick-btn" data-days="30">+30d</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="field" style="margin-top: 12px;">
+                    <label for="billNote" data-i18n="lblNote">Bill Note / Remark (optional)</label>
+                    <input type="text" id="billNote" placeholder="e.g., Shaadi kapda, 7 din exchange" />
+                  </div>
+
+                  <label class="checkbox-row" style="margin-top: 10px;">
+                    <input type="checkbox" id="includeReminderChk" checked />
+                    <span data-i18n="includeReminder">Include polite payment reminder on WhatsApp</span>
+                  </label>
+                </div>
+
+                <!-- Right: Live Calculation Box -->
+                <div class="calc-summary tabular">
+                  <div class="calc-row">
+                    <span data-i18n="lblSubtotal">Subtotal</span>
+                    <strong id="sumSubtotal">₹0.00</strong>
+                  </div>
+                  <div class="calc-row">
+                    <span data-i18n="lblDiscount">Discount</span>
+                    <span class="calc-row-inline">
+                      <input type="number" id="discountValue" min="0" step="any" value="0" aria-label="Discount amount" />
+                      <select id="discountType" aria-label="Discount type">
+                        <option value="flat">₹</option>
+                        <option value="percent">%</option>
+                      </select>
+                    </span>
+                  </div>
+                  <div class="calc-row">
+                    <span data-i18n="lblGst">GST (Optional)</span>
+                    <span class="calc-row-inline">
+                      <select id="gstRate" aria-label="GST rate">
+                        <option value="0">0% (No GST)</option>
+                        <option value="5">5% GST</option>
+                        <option value="12">12% GST</option>
+                        <option value="18">18% GST</option>
+                      </select>
+                      <span id="sumGstAmt">₹0.00</span>
+                    </span>
+                  </div>
+                  <div class="calc-row">
+                    <label class="checkbox-row" style="font-size: 0.8rem; font-weight: 600;">
+                      <input type="checkbox" id="roundOffChk" checked />
+                      <span data-i18n="lblRoundOff">Round Off</span>
+                    </label>
+                    <span id="sumRoundOff">₹0.00</span>
+                  </div>
+                  <div class="calc-row grand">
+                    <span data-i18n="lblGrandTotal">Grand Total</span>
+                    <span id="sumGrandTotal">₹0</span>
+                  </div>
+                  <div class="calc-row paid-highlight" id="sumPaidRow">
+                    <span data-i18n="lblReceived">Paid / Received</span>
+                    <span id="sumPaidAmt">₹0</span>
+                  </div>
+                  <div class="calc-row due-highlight" id="sumDueRow" style="display: none;">
+                    <span data-i18n="lblBalanceDue">Balance Due (Bakaya)</span>
+                    <span id="sumDueAmt">₹0</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="action-bar">
+                <button type="button" class="btn btn-whatsapp btn-lg" id="saveWhatsappBtn">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 0 0 5.82 1.48h.01c6.58 0 11.94-5.36 11.94-11.95 0-3.19-1.24-6.19-3.48-8.42zM12.06 21.84h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.85 9.85 0 0 1-1.51-5.29c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.91 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+                  <span data-i18n="saveAndWhatsapp">Save &amp; Send on WhatsApp</span>
+                </button>
+                <button type="button" class="btn btn-primary btn-lg" id="saveBillBtn">
+                  <span data-i18n="saveBill">Save Bill</span>
+                </button>
+                <button type="button" class="btn btn-outline btn-lg" id="savePrintBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  <span data-i18n="saveAndPrint">Save &amp; Print</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Receipt Preview -->
+        <aside class="sticky-preview">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title" data-i18n="livePreviewHeading">Live Bill Preview</h3>
+              <button type="button" class="btn btn-outline btn-sm" id="previewFormatBtn">Thermal 80mm</button>
+            </div>
+            <div class="card-body">
+              <div id="liveReceiptContainer"></div>
+              <div class="action-bar" style="margin-top: 12px;">
+                <button type="button" class="btn btn-outline btn-sm" style="flex:1" id="copyCurrentWaBtn" data-i18n="copyWaText">Copy WhatsApp Text</button>
+                <button type="button" class="btn btn-outline btn-sm" style="flex:1" id="previewCurrentWaBtn" data-i18n="previewWaMsg">Preview Message</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: BILLS HISTORY & KHATA -->
+    <section id="tab-history" class="tab-panel" aria-label="Saved bills and khata">
+      <div class="stats-grid tabular">
+        <div class="stat-card brand">
+          <div class="stat-label" data-i18n="statTodaySale">Today's Sales</div>
+          <div class="stat-value" id="statTodaySale">₹0</div>
+          <div class="stat-sub" id="statTodayCount">0 bills today</div>
+        </div>
+        <div class="stat-card cash">
+          <div class="stat-label" data-i18n="statCashCollected">Cash / UPI Collected</div>
+          <div class="stat-value" id="statCashCollected">₹0</div>
+          <div class="stat-sub" data-i18n="statCashSub">Total received payments</div>
+        </div>
+        <div class="stat-card credit">
+          <div class="stat-label" data-i18n="statPendingDue">Pending Udhaar (Due)</div>
+          <div class="stat-value" id="statPendingDue">₹0</div>
+          <div class="stat-sub" id="statDueBillsCount">0 unpaid bills</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" data-i18n="statTotalBills">Total Sales (All)</div>
+          <div class="stat-value" id="statTotalSale">₹0</div>
+          <div class="stat-sub" id="statTotalBillsCount">0 saved bills</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="historyHeading">Saved Bills &amp; Udhaar Register</h2>
+          <button type="button" class="btn btn-outline btn-sm" id="historyExportBtn" data-i18n="downloadExcelCsv">Download CSV (Excel)</button>
+        </div>
+        <div class="card-body">
+          <div class="filter-bar">
+            <div class="search-box">
+              <input type="search" id="billSearchInput" placeholder="Search customer, phone, bill no, location..." />
+            </div>
+            <div class="filter-pills" id="billFilterPills">
+              <button type="button" class="filter-pill active" data-filter="all" data-i18n="filterAll">All</button>
+              <button type="button" class="filter-pill" data-filter="Cash" data-i18n="filterCash">Cash</button>
+              <button type="button" class="filter-pill" data-filter="UPI">UPI</button>
+              <button type="button" class="filter-pill" data-filter="Credit" data-i18n="filterCredit">Credit</button>
+              <button type="button" class="filter-pill" data-filter="due" data-i18n="filterDue">Pending Due</button>
+            </div>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colBillDate">Bill No / Date</th>
+                  <th data-i18n="colCustomer">Customer &amp; Location</th>
+                  <th data-i18n="colSummary">Items</th>
+                  <th data-i18n="colStatus">Mode / Status</th>
+                  <th class="num" data-i18n="colAmount">Total</th>
+                  <th class="num" data-i18n="colDue">Due</th>
+                  <th class="num" data-i18n="colActions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody"></tbody>
+            </table>
+          </div>
+          <div id="historyEmptyState" class="empty-state" style="display: none;">
+            <strong data-i18n="noBillsTitle">No bills found</strong>
+            <p data-i18n="noBillsDesc">Create your first bill or adjust the search/filter.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: UDHAAR CUSTOMERS LEDGER -->
+    <section id="tab-customers" class="tab-panel" aria-label="Customer udhaar ledger">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title" data-i18n="customersHeading">Customer Udhaar Khata (Party-wise Balance)</h2>
+          <span class="cell-sub" data-i18n="customersHint">Combined due across all unpaid bills per customer</span>
+        </div>
+        <div class="card-body">
+          <div class="filter-bar">
+            <div class="search-box">
+              <input type="search" id="custSearchInput" placeholder="Search customer name, phone, village..." />
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" id="onlyDueCustomersChk" checked />
+              <span data-i18n="onlyDueChk">Show pending balance only</span>
+            </label>
+          </div>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-i18n="colCustomer">Customer</th>
+                  <th data-i18n="colLocation">Location</th>
+                  <th class="num" data-i18n="colBillsCount">Bills</th>
+                  <th class="num" data-i18n="colTotalBilled">Total Billed</th>
+                  <th class="num" data-i18n="colTotalPaid">Paid</th>
+                  <th class="num" data-i18n="colPendingUdhaar">Pending Udhaar</th>
+                  <th class="num" data-i18n="colActions">Reminder / Action</th>
+                </tr>
+              </thead>
+              <tbody id="customersTableBody"></tbody>
+            </table>
+          </div>
+          <div id="customersEmptyState" class="empty-state" style="display: none;">
+            <strong data-i18n="noCustomersDue">No pending udhaar balances</strong>
+            <p data-i18n="noCustomersDueDesc">All customers are cleared! Uncheck the filter to see everyone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ITEMS CATALOG & SHOP SETTINGS -->
+    <section id="tab-settings" class="tab-panel" aria-label="Items and shop settings">
+      <div class="builder-grid">
+        <!-- Shop Settings -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="shopSettingsHeading">Shop Details &amp; Bill Footer</h2>
+          </div>
+          <div class="card-body">
+            <div class="form-grid-2">
+              <div class="field col-span-2">
+                <label for="setShopName" data-i18n="lblShopName">Shop Name</label>
+                <input type="text" id="setShopName" />
+              </div>
+              <div class="field">
+                <label for="setShopLocation" data-i18n="lblShopLocation">Location / Address</label>
+                <input type="text" id="setShopLocation" />
+              </div>
+              <div class="field">
+                <label for="setShopPhone" data-i18n="lblShopPhone">Shop Mobile / WhatsApp</label>
+                <input type="tel" id="setShopPhone" />
+              </div>
+              <div class="field">
+                <label for="setShopTagline" data-i18n="lblShopTagline">Tagline</label>
+                <input type="text" id="setShopTagline" />
+              </div>
+              <div class="field">
+                <label for="setShopUpi" data-i18n="lblShopUpi">UPI ID (for payment reminder)</label>
+                <input type="text" id="setShopUpi" placeholder="e.g., 8120326868@ybl" />
+              </div>
+              <div class="field">
+                <label for="setShopGstin" data-i18n="lblShopGstin">GSTIN (optional)</label>
+                <input type="text" id="setShopGstin" placeholder="Leave blank if non-GST" />
+              </div>
+              <div class="field">
+                <label for="setBillPrefix" data-i18n="lblBillPrefix">Bill No. Prefix</label>
+                <input type="text" id="setBillPrefix" placeholder="SP-" />
+              </div>
+              <div class="field col-span-2">
+                <label for="setTerms" data-i18n="lblTerms">Exchange / Return Policy &amp; Footer Note</label>
+                <textarea id="setTerms"></textarea>
+              </div>
+            </div>
+            <div class="action-bar">
+              <button type="button" class="btn btn-primary" id="saveSettingsBtn" data-i18n="saveSettings">Save Shop Settings</button>
+            </div>
+
+            <div class="section-block">
+              <div class="section-label"><span data-i18n="backupSection">Data Backup &amp; Restore</span></div>
+              <div class="action-bar" style="margin-top: 6px;">
+                <button type="button" class="btn btn-outline btn-sm" id="backupJsonBtn" data-i18n="backupJson">Download JSON Backup</button>
+                <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                  <span data-i18n="restoreJson">Restore JSON Backup</span>
+                  <input type="file" id="restoreJsonInput" accept="application/json" style="display:none;" />
+                </label>
+                <button type="button" class="btn btn-danger-outline btn-sm" id="clearAllDataBtn" data-i18n="clearAllBills">Clear All Bills</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Catalog Manager -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" data-i18n="catalogHeading">Quick-Add Product Catalog</h2>
+          </div>
+          <div class="card-body">
+            <p class="cell-sub" style="margin-top: 0;" data-i18n="catalogDesc">Save frequently sold clothing &amp; footwear items for 1-tap billing.</p>
+            <div class="form-grid-2" style="margin-bottom: 10px;">
+              <div class="field">
+                <label for="catCategory" data-i18n="colType">Category</label>
+                <select id="catCategory"></select>
+              </div>
+              <div class="field">
+                <label for="catName" data-i18n="colProduct">Product Name</label>
+                <input type="text" id="catName" placeholder="e.g., Cotton Saree" />
+              </div>
+              <div class="field">
+                <label for="catSize" data-i18n="colSize">Default Size</label>
+                <input type="text" id="catSize" list="sizeSuggestions" placeholder="Free Size / L / 8" />
+              </div>
+              <div class="field">
+                <label for="catRate" data-i18n="colRate">Default Rate (₹)</label>
+                <input type="number" id="catRate" min="0" step="1" placeholder="650" />
+              </div>
+              <div class="field">
+                <label for="catUnit" data-i18n="colUnit">Unit</label>
+                <select id="catUnit">
+                  <option value="Pcs">Pcs</option>
+                  <option value="Pair">Pair</option>
+                  <option value="Set">Set</option>
+                  <option value="Meter">Meter</option>
+                </select>
+              </div>
+              <div class="field" style="justify-content: flex-end;">
+                <button type="button" class="btn btn-primary" id="addCatalogBtn" data-i18n="addToCatalog">+ Add Item</button>
+              </div>
+            </div>
+            <div class="catalog-grid" id="catalogList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= DATALISTS ================= -->
+  <datalist id="customerSuggestions"></datalist>
+  <datalist id="locationSuggestions">
+    <option value="Damru"></option>
+    <option value="Main Market, Damru"></option>
+    <option value="Bus Stand Road, Damru"></option>
+  </datalist>
+  <datalist id="sizeSuggestions">
+    <option value="Free Size"></option>
+    <option value="XS"></option>
+    <option value="S"></option>
+    <option value="M"></option>
+    <option value="L"></option>
+    <option value="XL"></option>
+    <option value="XXL"></option>
+    <option value="28"></option>
+    <option value="30"></option>
+    <option value="32"></option>
+    <option value="34"></option>
+    <option value="36"></option>
+    <option value="38"></option>
+    <option value="40"></option>
+    <option value="6"></option>
+    <option value="7"></option>
+    <option value="8"></option>
+    <option value="9"></option>
+    <option value="10"></option>
+    <option value="11"></option>
+  </datalist>
+
+  <!-- ================= WHATSAPP / REMINDER MODAL ================= -->
+  <div class="modal-backdrop" id="waModal" role="dialog" aria-modal="true" aria-labelledby="waModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="waModalTitle">Send Bill on WhatsApp</h3>
+        <button type="button" class="modal-close" data-close-modal="waModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field" style="margin-bottom: 10px;">
+          <label for="waRecipientPhone" data-i18n="lblRecipientPhone">Customer WhatsApp Number</label>
+          <div class="input-prefix-group">
+            <span class="input-prefix">+91</span>
+            <input type="tel" id="waRecipientPhone" class="tabular" maxlength="10" placeholder="Enter 10-digit number" />
+          </div>
+        </div>
+        <div class="template-pills" id="waTemplatePills" style="display: none;">
+          <button type="button" class="filter-pill active" data-tpl="polite">Polite Reminder</button>
+          <button type="button" class="filter-pill" data-tpl="due">Due Date Notice</button>
+          <button type="button" class="filter-pill" data-tpl="urgent">Urgent Follow-up</button>
+        </div>
+        <div class="wa-preview-box">
+          <div class="wa-bubble" id="waMessagePreview"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="waCopyBtn" data-i18n="copyMsg">Copy Text</button>
+        <a class="btn btn-whatsapp" id="waOpenLink" href="#" target="_blank" rel="noopener noreferrer">
+          <span data-i18n="openWhatsapp">Open WhatsApp &amp; Send</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= VIEW / PRINT BILL MODAL ================= -->
+  <div class="modal-backdrop" id="viewBillModal" role="dialog" aria-modal="true" aria-labelledby="viewBillModalTitle">
+    <div class="modal modal-wide">
+      <div class="modal-header">
+        <h3 id="viewBillModalTitle">Invoice Preview</h3>
+        <button type="button" class="modal-close" data-close-modal="viewBillModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; gap:8px; justify-content:center; margin-bottom:12px;">
+          <button type="button" class="filter-pill active" id="printA4Btn">A4 / Standard Bill</button>
+          <button type="button" class="filter-pill" id="printThermalBtn">Thermal 80mm Slip</button>
+        </div>
+        <div id="modalReceiptContainer"></div>
+        <div id="modalPaymentLog" class="payment-log" style="display:none;"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="modalWaBillBtn">Send Bill (WhatsApp)</button>
+        <button type="button" class="btn btn-primary" id="modalPrintNowBtn">Print Bill</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= RECEIVE PAYMENT (VASOOLI) MODAL ================= -->
+  <div class="modal-backdrop" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="payModalTitle">Receive Udhaar Payment (वसूली)</h3>
+        <button type="button" class="modal-close" data-close-modal="payModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="payBillInfo" style="margin-bottom: 12px; font-size: 0.9rem;"></div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="payAmountInput">Amount Received (₹)</label>
+            <input type="number" id="payAmountInput" class="tabular" min="1" step="1" />
+          </div>
+          <div class="field">
+            <label for="payModeSelect">Payment Mode</label>
+            <select id="payModeSelect">
+              <option value="Cash">Cash (Nagad)</option>
+              <option value="UPI">Online / UPI</option>
+            </select>
+          </div>
+          <div class="field col-span-2">
+            <label for="payNoteInput">Note (optional)</label>
+            <input type="text" id="payNoteInput" placeholder="e.g., Received at shop" />
+          </div>
+        </div>
+        <div style="margin-top: 8px; display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="due-quick-btn" id="payFullBtn">Pay Full Balance</button>
+          <button type="button" class="due-quick-btn" id="payHalfBtn">Pay Half (50%)</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="payModal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirmPayBtn">Save Payment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PRINT TARGET ================= -->
+  <div id="printArea"></div>
+
+  <!-- ================= TOAST ================= -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
