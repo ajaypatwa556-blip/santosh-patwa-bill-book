@@ -1,10 +1,13 @@
-const CACHE_NAME = "sp-billbook-v1";
+const CACHE_NAME = "sp-billbook-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
-  "./manifest.json"
+  "./manifest.json",
+  "./logo-192.png",
+  "./logo-512.png",
+  "./logo-header.png"
 ];
 
 self.addEventListener("install", (event) => {

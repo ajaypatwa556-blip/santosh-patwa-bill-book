@@ -102,20 +102,24 @@ body {
 }
 
 .shop-monogram {
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   border-radius: 12px;
-  background: rgba(255, 250, 238, 0.12);
+  background: #fffb98;
   border: 1.5px solid var(--gold);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.25rem;
-  letter-spacing: 0.04em;
-  color: #f9dfa7;
+  overflow: hidden;
+  padding: 0;
   flex-shrink: 0;
+}
+
+.shop-monogram img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .shop-title-wrap {
